@@ -128,6 +128,17 @@ app.post("/api/reviews", (request, response) => {
     .catch((error) => response.status(500).json({ error: error.message }));
 });
 
+// games released per year
+app.get("/api/stats/years", (request, response) => {
+  const sql = `
+    SELECT EXTRACT(YEAR FROM release_date) AS year, COUNT(*) AS game_count
+    FROM games
+    GROUP BY year
+    ORDER BY year`;
+  pool.query(sql)
+    .then((result) => response.json(result.rows))
+});
+
 // starts the server on port 3000
 app.listen(3000, () => {
   console.log("Server running on http://localhost:3000");
